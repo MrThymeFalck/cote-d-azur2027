@@ -213,6 +213,7 @@ footer{margin-top:50px;background:var(--sea);color:#fff;padding:30px 0 46px}foot
     <div id="heli" data-pane="heli" hidden></div>
     <div class="frame" id="waze" data-pane="waze" hidden></div>
     <div class="frame" id="gmap" data-pane="gmap" hidden></div>
+    <div class="bar" id="wazebar" hidden><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/@43.5,6.88,11z/data=!5m1!1e1">Trafik i Google Maps</a><a class="btn" target="_blank" rel="noopener" href="https://www.bison-fute.gouv.fr/">Vejarbejde og spærringer, Bison Futé</a></div>
     <div class="bar" id="helibar" hidden>
       <button class="btn pri" id="fly">Start rundflyvning</button>
       <select class="btn" id="helisel" aria-label="Flyv til"></select>
@@ -582,9 +583,9 @@ async function drawRoute(p){if(route)route.remove();try{const j=await get(`https
 function showOnMap(id){view("map").then(()=>{$("#kort").scrollIntoView();if(!map)return;const p=P.find(x=>x.id===id);map.invalidateSize();map.fitBounds([[HOME.lat,HOME.lon],[p.la,p.lo]],{padding:[60,60],maxZoom:14});pinBy[id]?.openPopup()})}
 
 /* ---------- visninger ---------- */
-async function view(v){$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));$$("[data-pane]").forEach(x=>x.hidden=x.dataset.pane!==v);$("#helibar").hidden=v!=="heli";
+async function view(v){$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));$$("[data-pane]").forEach(x=>x.hidden=x.dataset.pane!==v);$("#helibar").hidden=v!=="heli";$("#wazebar").hidden=v!=="waze";
   if(v==="map")map?.invalidateSize();
-  if(v==="waze"&&!$("#waze").firstChild)$("#waze").innerHTML='<iframe title="Live-trafik fra Waze" loading="lazy" allowfullscreen src="https://embed.waze.com/iframe?zoom=11&lat=43.47&lon=6.87&pin=1"></iframe>';
+  if(v==="waze"&&!$("#waze").firstChild)$("#waze").innerHTML='<iframe title="Live-trafik fra Waze" loading="lazy" allowfullscreen src="https://embed.waze.com/iframe?zoom=11&lat=43.43402&lon=6.87549&pin=1"></iframe>';
   if(v==="gmap"&&!$("#gmap").firstChild)$("#gmap").innerHTML=`<iframe title="Google Maps ved huset" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(HOME.adr)}&z=14&hl=da&output=embed"></iframe>`;
   if(v==="heli")await heli()}
 $$("[data-view]").forEach(b=>b.onclick=()=>view(b.dataset.view));
