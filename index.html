@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B3A66">
+<title>Eliten Côte d'Azur 2027</title>
+<meta name="description" content="Rejseguide til Agay og Estérel, 27.-30. maj 2027">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C4161C'/%3E%3Cpath d='M16 6c4 5 8 7 8 12a4 4 0 0 1-7 2.600c0 2 1 4 2 5h-6c1-1 2-3 2-5A4 4 0 0 1 8 18c0-5 4-7 8-12z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,600;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --ink:#10242F; --sea:#0B3A66; --blue:#0A4FA0; --green:#00694A; --red:#C4161C; --yellow:#FFCF24;
+  --paper:#FFFFFF; --mist:#E9F0F3; --line:#BFCDD4; --soft:#4B606B;
+  --ok:#0B7A4B; --warn:#9A5B00; --bad:#B3121A;
+  --okbg:#E0F3E9; --warnbg:#FFF0CC; --badbg:#FDE3E3;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Overpass,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--mist)}
+h1,h2,h3,p,ul,ol{margin:0}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.12;font-weight:800;text-wrap:balance}
+h3{font-size:1.2rem;line-height:1.25;font-weight:800}
+a{color:var(--blue);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:46px 0 10px}
+.lead{max-width:68ch;margin-top:8px;color:var(--soft)}
+.muted{color:var(--soft)} .small{font-size:.9rem}
+
+/* hero: luftfoto med byskilt */
+.hero{position:relative;min-height:min(74vh,620px);background:var(--sea);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .wrap{position:relative;width:100%;padding-bottom:26px}
+.town{display:inline-block;background:#fff;border:9px solid var(--red);border-radius:16px;padding:18px 26px 12px;max-width:100%;box-shadow:0 0 0 3px #fff}
+.town h1{font-size:clamp(2.3rem,9vw,4.8rem);line-height:.98;font-weight:800;letter-spacing:-.02em}
+.town p{font-size:clamp(1.05rem,3.3vw,1.5rem);font-style:italic;font-weight:700;margin-top:8px}
+.credit{position:absolute;right:8px;top:8px;font-size:.75rem;color:#fff;background:rgba(16,36,47,.75);padding:2px 8px;border-radius:4px}
+.heroact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+nav{position:sticky;top:0;z-index:1100;background:var(--sea)}
+nav ul{display:flex;list-style:none;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(10px,calc((100vw - 1100px)/2))}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;color:#fff;text-decoration:none;font-weight:600;padding:15px 13px 11px;white-space:nowrap;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--yellow)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px 6px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none;line-height:1.2}
+.btn:hover{background:var(--mist)}
+.btn.pri{background:var(--ink);color:#fff} .btn.pri:hover{background:var(--sea)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* status */
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:20px;padding:20px;border-radius:12px;background:#fff;border-left:12px solid var(--line)}
+.verdict.ok{background:var(--okbg);border-color:var(--ok)} .verdict.warn{background:var(--warnbg);border-color:#D98A00} .verdict.bad{background:var(--badbg);border-color:var(--bad)}
+.verdict strong{font-size:1.3rem;line-height:1.25;display:block}
+.verdict ul{padding-left:20px;margin-top:6px}
+.light{width:30px;padding:5px;border-radius:9px;background:var(--ink);display:grid;gap:5px}
+.light i{width:20px;height:20px;border-radius:50%;background:#46606c}
+.ok .light i:nth-child(3){background:#35D07F}.warn .light i:nth-child(2){background:#FFB020}.bad .light i:nth-child(1){background:#FF5A5A}
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px;border-radius:12px;overflow:hidden}
+.live>div{background:#fff;padding:16px 18px}
+.live h3{font-size:1rem;color:var(--soft);font-weight:600}
+.big{font-size:2.1rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.stamp{font-size:.82rem;color:var(--soft);margin-top:6px}
+.uv{display:flex;align-items:flex-end;gap:3px;height:74px;margin-top:8px}
+.uv span{flex:1;min-height:2px;background:#6FA88B;border-radius:2px 2px 0 0}
+.uv span.m{background:#E0A100}.uv span.h{background:#D9541E}.uv span.v{background:#A3123A}
+.axis{display:flex;justify-content:space-between;font-size:.8rem;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.day{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.day b{display:block}
+.day .t{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* kort */
+.mapbox{margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+#map,#heli,.frame{height:min(68vh,580px);width:100%;background:#cfdde3}
+#heli{position:relative}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.bar{padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{padding:28px;max-width:60ch}
+.mk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;border:2px solid #fff;font-size:14px;padding-top:3px;line-height:1}
+.mk.home{width:40px;height:40px;background:var(--red);border-radius:9px;font-size:12px}
+.leaflet-container{font:15px/1.45 Overpass,Arial,sans-serif}
+.leaflet-popup-content b{font-size:1.05rem}
+.hmk{background:#fff;border:3px solid var(--red);border-radius:6px;padding:4px 8px 1px;font-weight:800;font-size:13px;color:var(--ink)}
+
+/* vejskilte = steder. Hvid: tæt på, grøn: under en time, blå: lang tur */
+.filters{display:grid;gap:12px;margin-top:18px}
+.filters fieldset{border:0;padding:0;margin:0;min-width:0}
+.filters legend{font-weight:600;padding:0 0 5px}
+.signs{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));align-items:start}
+.sign{background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.sign summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:66px;padding:11px 42px 8px 16px;color:#fff;background:var(--green);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%)}
+.sign summary::-webkit-details-marker{display:none}
+.sign summary:focus-visible{outline-offset:-5px;box-shadow:none}
+.sign.far summary{background:var(--blue)}
+.sign.near summary{background:var(--ink)}
+.sign.near summary>*{position:relative}
+.sign.near summary::before{content:"";position:absolute;inset:3px;background:#fff;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 50%,calc(100% - 25px) 100%,0 100%);border-radius:7px 0 0 7px}
+.sign.near summary{position:relative;color:var(--ink)}
+.sign .nm{font-weight:800;font-size:1.13rem;line-height:1.15}
+.sign .kind{display:block;font-weight:700;font-style:italic;font-size:.95rem;margin-top:2px}
+.sign .tm{text-align:right;font-weight:800;font-size:1.25rem;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sign .tm small{display:block;font-size:.85rem;font-weight:600}
+.sbody{padding:14px 16px 16px}
+.sbody p+p{margin-top:8px}
+.open{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.open span{font-size:.88rem;font-weight:600;padding:4px 9px 1px;border-radius:5px;background:var(--okbg);color:#075C38}
+.open .n{background:#E4E9EC;color:#4B606B;text-decoration:line-through}.open .q{background:var(--warnbg);color:#7A4700}
+.sbody .row{margin-top:12px}
+.sbody .btn{font-size:.95rem;padding:8px 12px 5px}
+.src{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block;border:1px solid rgba(0,0,0,.35)}
+.dot.g{background:#1E9E62}.dot.y{background:#F5C21B}.dot.r{background:#D3222A}
+.trip{position:sticky;bottom:0;z-index:900;margin-top:16px;background:var(--yellow);border-radius:12px 12px 0 0;padding:12px 16px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.trip.on{display:flex}
+.trip p{flex:1 1 220px;font-weight:600;line-height:1.3}
+
+/* plan: fire dage, fire kulører */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative}
+.card header{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.suit{font-size:2.7rem;line-height:1;color:var(--ink);font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;font-variant-emoji:text}
+.suit.r{color:var(--red)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{font-weight:800;font-variant-numeric:tabular-nums}
+.card dd{margin:0}
+.planb{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:20px}
+.two ul,.plain{padding-left:20px}.two li,.plain li{margin:6px 0}
+.dish{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 30px;margin:20px 0 0}
+.dish dt{font-weight:800}.dish dd{margin:0}
+table{border-collapse:collapse;width:100%;background:#fff;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #0005;vertical-align:-3px;margin-right:8px}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
+.sos a{background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:13px 15px 9px;line-height:1.25}
+.sos b{display:block;font-size:1.9rem;line-height:1.1}
+.check{list-style:none;padding:0;margin-top:16px;display:grid;gap:8px}
+.check label{display:grid;grid-template-columns:26px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+footer{margin-top:50px;background:var(--sea);color:#fff;padding:30px 0 46px}footer a{color:#fff}
+@media(max-width:900px){.live{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .live{grid-template-columns:1fr}
+ .days{grid-template-columns:1fr 1fr}.cards,.two{grid-template-columns:1fr}section{padding-top:36px}
+ #map,#heli,.frame{height:62vh}.verdict{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.hero img,#kort,.trip,.filters{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img id="heroimg" alt="Luftfoto af Agay-bugten og de røde klipper ved Estérel" onerror="this.remove()">
+  <span class="credit">Luftfoto: IGN Géoplateforme</span>
+  <div class="wrap">
+    <div class="town"><h1>Eliten<br>Côte d'Azur 2027</h1><p>Agay, Saint-Raphaël. 27.-30. maj</p></div>
+    <div class="heroact">
+      <a class="btn" id="homedir" target="_blank" rel="noopener">Find vej til huset</a>
+      <a class="btn" href="#kort" id="heroheli">Flyv over området</a>
+      <a class="btn" href="#idag"><span id="count">Se status i dag</span></a>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sektioner"><ul>
+<li><a href="#idag">I dag</a></li><li><a href="#kort">Kort og helikopter</a></li><li><a href="#steder">Steder</a></li><li><a href="#plan">Dagsplan</a></li><li><a href="#mad">Mad og vin</a></li><li><a href="#beredskab">Beredskab</a></li><li><a href="#pak">Før afrejse</a></li><li><a href="#kilder">Kilder</a></li>
+</ul></nav>
+
+<main>
+<section id="idag"><div class="wrap">
+  <h2>Kan vi tage af sted i dag?</h2>
+  <div class="verdict" id="verdict" aria-live="polite"><div class="light" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>Henter live-data</strong></div></div>
+  <div class="live">
+    <div><h3>Vejr ved huset</h3><div id="wx">Henter</div></div>
+    <div><h3>UV-indeks i dag</h3><div id="uv">Henter</div></div>
+    <div><h3>Luftkvalitet</h3><div id="aq">Henter</div></div>
+    <div><h3>Havet ved Agay</h3><div id="sea">Henter</div></div>
+    <div><h3>Officiel vejrvarsling, Var</h3><div id="vig">Henter</div></div>
+    <div><h3>Billigste brændstof inden for 15 km</h3><div id="fuel">Henter</div></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="refresh">Opdatér live-data</button></div>
+
+  <h3 style="margin-top:32px">Vejret på jeres fire dage</h3>
+  <p class="lead" id="dayintro"></p>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section id="kort"><div class="wrap">
+  <h2>Kort og helikopter</h2>
+  <p class="lead">Kortet viser alle steder i guiden. Helikopteren flyver over det samme terræn i 3D. Trafik vises af Waze.</p>
+  <div class="mapbox">
+    <div class="bar" role="group" aria-label="Vælg visning">
+      <button class="btn" data-view="map" aria-pressed="true">Kort</button>
+      <button class="btn" data-view="heli" aria-pressed="false">Helikopter 3D</button>
+      <button class="btn" data-view="waze" aria-pressed="false">Trafik nu</button>
+      <button class="btn" data-view="gmap" aria-pressed="false">Google Maps</button>
+    </div>
+    <div id="map" data-pane="map"></div>
+    <div id="heli" data-pane="heli" hidden></div>
+    <div class="frame" id="waze" data-pane="waze" hidden></div>
+    <div class="frame" id="gmap" data-pane="gmap" hidden></div>
+    <div class="bar" id="helibar" hidden>
+      <button class="btn pri" id="fly">Start rundflyvning</button>
+      <select class="btn" id="helisel" aria-label="Flyv til"></select>
+      <a class="btn" id="earth" target="_blank" rel="noopener">Åbn stedet i Google Earth</a>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Slå "Brande, 7 dage" til i kortets lagmenu for at se satellitregistrerede varmepunkter fra EU's EFFIS. Et tomt lag beviser ikke, at der ikke brænder.</p>
+</div></section>
+
+<section id="steder"><div class="wrap">
+  <h2>Steder med jeres hus som udgangspunkt</h2>
+  <p class="lead">Farven følger franske vejskilte. Hvid er op til 15 minutter væk, grøn er under en time, blå er en længere tur. Køretider er uden trafik; læg 15-25 % til på kysten.</p>
+  <div class="filters">
+    <fieldset><legend>Tema</legend><div class="row" id="ftheme"></div></fieldset>
+    <fieldset><legend>Køretid</legend><div class="row" id="fdist"></div></fieldset>
+    <fieldset><legend>Åbent på turen</legend><div class="row" id="fday"></div></fieldset>
+  </div>
+  <p id="n" class="muted" style="margin-top:14px" aria-live="polite"></p>
+  <ul class="signs" id="signs"></ul>
+  <div class="trip" id="trip"><p id="triptxt"></p><a class="btn pri" id="tripgo" target="_blank" rel="noopener">Åbn ruten i Google Maps</a><button class="btn" id="tripshare">Del turen</button><button class="btn" id="tripclear">Ryd</button></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <h2>Forslag til fire dage</h2>
+  <p class="lead">Planen er et udkast. Den lægger vandring om morgenen, vin på en hverdag og den lange tur om lørdagen. Fly- og ankomsttider er ikke kendt endnu.</p>
+  <div class="cards">
+    <article class="card"><header><span class="suit" aria-hidden="true">♣</span><div><h3>Torsdag 27. maj: ankomst</h3><span class="muted">Kort kørsel, ingen klokke</span></div></header>
+      <dl><dt>Dag</dt><dd>Nice lufthavn til Agay: 56 km, ca. 66 min. uden trafik.</dd><dt>Eftermiddag</dt><dd>Indkøb til huset. Onsdagsmarkedet i Agay er forbi, så brug supermarked og bager.</dd><dt>Kl. 17</dt><dd>Gåtur langs Agay-bugten eller til viadukten ved Anthéor.</dd><dt>Aften</dt><dd>La Villa Matuzia i Agay. Bestil bord.</dd></dl>
+      <p class="planb"><b>Hvis flyet er forsinket:</b> spis i Nice eller køb ind til huset undervejs.</p></article>
+    <article class="card"><header><span class="suit r" aria-hidden="true">♦</span><div><h3>Fredag 28. maj: klipper og vin</h3><span class="muted">Flest vingårde har åbent</span></div></header>
+      <dl><dt>Kl. 8</dt><dd>Cap Dramont rundt: 3,8 km, 2 timer, let.</dd><dt>Kl. 12</dt><dd>Frokost på Clos des Roses ved Fréjus, 26 min. fra huset.</dd><dt>Kl. 14.30</dt><dd>Smagning på Domaine des Planes eller Château Vaudois. Begge holder lukket i weekenden.</dd><dt>Aften</dt><dd>Grillfri middag i huset og pokerbord.</dd></dl>
+      <p class="planb"><b>Hvis skoven er lukket, eller det blæser:</b> gå i det romerske Fréjus i stedet.</p></article>
+    <article class="card"><header><span class="suit r" aria-hidden="true">♥</span><div><h3>Lørdag 29. maj: den lange tur</h3><span class="muted">Vælg én af tre</span></div></header>
+      <dl><dt>A</dt><dd><b>Moustiers og Lac de Sainte-Croix.</b> Ca. 2 timer hver vej. Mest natur, mest bil.</dd><dt>B</dt><dd><b>Fayence, Seillans og Mons.</b> 55-72 min. Marked i Fayence lørdag morgen, frokost på torvet i Seillans.</dd><dt>C</dt><dd><b>Tourrettes, Gourdon og Saint-Paul-de-Vence.</b> 72-82 min. Bjerglandsbyer og kort afstand imellem dem.</dd></dl>
+      <p class="planb"><b>Anbefaling:</b> B, hvis I vil have tid ved bordet. A, hvis Verdon er målet med turen.</p></article>
+    <article class="card"><header><span class="suit" aria-hidden="true">♠</span><div><h3>Søndag 30. maj: hav og hjemrejse</h3><span class="muted">Mors dag i Frankrig</span></div></header>
+      <dl><dt>Kl. 8</dt><dd>Morgenbad eller tur på Rastel d'Agay, 7 km fra Agay by.</dd><dt>Kl. 10.30</dt><dd>Marché République i Saint-Raphaël. Åbent til kl. 13.</dd><dt>Kl. 12</dt><dd>Frokost. Bestil flere uger før, fordi Fête des Mères fylder restauranterne.</dd><dt>Hjem</dt><dd>Kør mod Nice med mindst 45 minutters ekstra luft til søndagstrafik.</dd></dl>
+      <p class="planb"><b>Tidligt fly:</b> flyt markedet til lørdag, og spis morgenmad fra La Mie Adorée.</p></article>
+  </div>
+</div></section>
+
+<section id="mad"><div class="wrap">
+  <h2>Mad og vin, I bør prøve</h2>
+  <dl class="dish">
+    <div><dt>Bouillabaisse</dt><dd>Fiskesuppe med klippefisk, rouille og brød. Skal ofte bestilles dagen før og koster derefter.</dd></div>
+    <div><dt>Bourride</dt><dd>Hvid fisk i suppe jævnet med aïoli. Mildere end bouillabaisse.</dd></div>
+    <div><dt>Aïoli garni</dt><dd>Hvidløgsmayonnaise med torsk, æg og grøntsager. Traditionel fredagsret.</dd></div>
+    <div><dt>Daube provençale</dt><dd>Okse simret længe i rødvin. God i bjergbyerne.</dd></div>
+    <div><dt>Pissaladière</dt><dd>Brødbund med bløde løg, ansjos og oliven. Købes hos bageren.</dd></div>
+    <div><dt>Socca</dt><dd>Kikærtepandekage fra Nice. Spises varm.</dd></div>
+    <div><dt>Petits farcis</dt><dd>Små fyldte grøntsager. Sikkert valg til frokost.</dd></div>
+    <div><dt>Tapenade og anchoïade</dt><dd>Olivenpasta og ansjosdip. Til rosé før maden.</dd></div>
+    <div><dt>Tarte tropézienne</dt><dd>Brioche med creme fra Saint-Tropez.</dd></div>
+    <div><dt>Franske klassikere</dt><dd>Moules-frites, magret de canard, entrecôte, steak tartare og soupe de poissons findes på de fleste kort.</dd></div>
+  </dl>
+  <div class="two">
+    <div><h3>Vinen omkring jer</h3><ul>
+      <li><b>Côtes de Provence:</b> mest tør, lys rosé. Husene ved Fréjus og Les Arcs.</li>
+      <li><b>Bandol:</b> kraftig rød på mourvèdre og fyldig rosé. 104 min. væk.</li>
+      <li><b>Bellet:</b> lille område i Nice med druerne rolle, folle noire og braquet. Kan ligge på vejen til lufthavnen.</li>
+      <li><b>Lérins:</b> munkenes vin på øen Saint-Honorat ud for Cannes.</li></ul></div>
+    <div><h3>Sådan smager I klogt</h3><ul>
+      <li>Skriv til vingården en uge før, når I er flere end fire.</li>
+      <li>Bed om "le crachoir", hvis I vil spytte. Det er normalt.</li>
+      <li>Promillegrænsen er 0,5 og 0,2 for nye bilister. Aftal chauffør før første glas, eller bestil bil med fører.</li>
+      <li>Frokost serveres typisk kl. 12-14 og aftensmad fra kl. 19. Køkkenet lukker præcist.</li></ul></div>
+  </div>
+  <h3 style="margin-top:28px">Sætninger, der virker</h3>
+  <div class="scroll"><table><tbody>
+    <tr><th scope="row">Bonjour, nous avons réservé au nom de ...</th><td>Goddag, vi har reserveret i navnet ...</td></tr>
+    <tr><th scope="row">Une table pour six, en terrasse, s'il vous plaît.</th><td>Et bord til seks på terrassen, tak.</td></tr>
+    <tr><th scope="row">Peut-on déguster vos vins ?</th><td>Kan vi smage jeres vine?</td></tr>
+    <tr><th scope="row">Une carafe d'eau, s'il vous plaît.</th><td>En karaffel postevand, tak. Den er gratis.</td></tr>
+    <tr><th scope="row">Le massif est-il ouvert aujourd'hui ?</th><td>Er skovområdet åbent i dag?</td></tr>
+    <tr><th scope="row">Je suis allergique à ...</th><td>Jeg er allergisk over for ...</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="beredskab"><div class="wrap">
+  <h2>Beredskab: brand, vejr og sygdom</h2>
+  <p class="lead">Huset ligger ved kanten af Estérel-skoven. Den daglige adgangsregulering har i tidligere år kørt fra 21. juni til 20. september, altså efter jeres tur. Brande kan også opstå i maj, så tjek hver morgen.</p>
+  <div class="sos">
+    <a href="tel:112"><b>112</b>Alarm på engelsk, hele EU</a><a href="tel:18"><b>18</b>Brand (pompiers)</a><a href="tel:15"><b>15</b>Læge og ambulance</a><a href="tel:17"><b>17</b>Politi</a><a href="sms:114"><b>114</b>Alarm pr. sms</a><a href="tel:+33494402100"><b style="font-size:1.35rem;padding:5px 0 3px">Skadestue</b>CHI Fréjus, døgnåben</a>
+  </div>
+  <p style="margin-top:12px"><b>Sig dette:</b> "We are at 615 Boulevard de la Bergerie, Agay, Saint-Raphaël." Position: <span style="white-space:nowrap">43.43402, 6.87549</span>.</p>
+  <div class="two">
+    <div><h3>Hvis I ser røg eller ild</h3><ol class="plain">
+      <li>Gå væk fra ilden og ud af røgens retning, helst mod strand eller by. Gå aldrig opad en skråning foran ilden.</li>
+      <li>Ring 112. Oplys sted, retning og om nogen er i fare.</li>
+      <li>Er I i huset, så følg myndighederne. Luk vinduer og skodder, og hold vejen fri. Kør kun, når I får besked, eller hvis I kan komme tidligt og sikkert væk.</li>
+      <li>FR-Alert sender besked til mobiler i området, også udenlandske. Læs hele beskeden, og gør som den siger.</li></ol></div>
+    <div><h3>Regler i Estérel</h3><ul>
+      <li>Ingen ild, grill eller rygning i eller tæt på skoven.</li>
+      <li>Skovvejene er lukket for biler kl. 21-06 hele året.</li>
+      <li>Parkér aldrig foran bomme eller skovveje.</li>
+      <li>Tag mindst 2 liter vand pr. person. Der er næsten ingen skygge.</li>
+      <li>I 2027 omlægges flere skovveje på Saint-Raphaël-siden. Tjek adgang til parkeringen før afgang.</li></ul></div>
+  </div>
+  <h3 style="margin-top:26px">Præfekturets farver for skovadgang i Var</h3>
+  <div class="scroll"><table><tbody>
+    <tr><th scope="row"><span class="sw" style="background:#22B14C"></span>Grøn</th><td>Adgang tilladt.</td></tr>
+    <tr><th scope="row"><span class="sw" style="background:#FFFF80"></span>Gul</th><td>Adgang tilladt. Vær forsigtig.</td></tr>
+    <tr><th scope="row"><span class="sw" style="background:#FF8A4C"></span>Orange</th><td>Adgang frarådes. Vælg kyst eller by.</td></tr>
+    <tr><th scope="row"><span class="sw" style="background:#FF3B3B"></span>Rød</th><td>Adgang forbudt.</td></tr>
+    <tr><th scope="row"><span class="sw" style="background:#111"></span>Sort</th><td>Ekstrem fare. Adgang forbudt i alle skovområder.</td></tr>
+  </tbody></table></div>
+  <h3 style="margin-top:28px">Officielle tjenester, live</h3>
+  <div class="row" style="margin-top:10px">
+    <a class="btn pri" target="_blank" rel="noopener" href="https://www.risque-prevention-incendie.fr/var">Skovadgang i Var</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://vigilance.meteofrance.fr/en">Vejrvarsling (engelsk)</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://meteofrance.com/meteo-des-forets">Skovbrandsfare</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://firms.modaps.eosdis.nasa.gov/map/#d:24hrs;@6.88,43.45,11z">Brande fra satellit (NASA)</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.atmosud.org/">Luftkvalitet, AtmoSud</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.bison-fute.gouv.fr/">Trafik, Bison Futé</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.sncf-connect.com/en-en/">Tog fra Agay</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.esterel-cotedazur.com/en/">Turistkontoret (engelsk)</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.visorando.com/en/">Vandreruter (engelsk)</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.thefork.com/">Bordbestilling, TheFork</a>
+  </div>
+</div></section>
+
+<section id="pak"><div class="wrap">
+  <h2>Før afrejse</h2>
+  <p class="lead">Afkrydsningerne gemmes kun på din egen telefon eller computer.</p>
+  <ul class="check" id="check"></ul>
+</div></section>
+
+<section id="kilder"><div class="wrap">
+  <h2>Kilder og sikkerhed</h2>
+  <div class="two">
+    <div><h3>Sådan læser I farverne</h3><ul style="list-style:none;padding:0">
+      <li><span class="src"><i class="dot g"></i><span><b>Grøn:</b> myndighed, officielt turistkontor eller måledata.</span></span></li>
+      <li><span class="src"><i class="dot y"></i><span><b>Gul:</b> kommerciel kilde, fx Google Maps eller en vandreside. Tjek før I kører.</span></span></li>
+      <li><span class="src"><i class="dot r"></i><span><b>Rød:</b> guidens egen vurdering eller ubekræftet.</span></span></li></ul>
+      <h3 style="margin-top:18px">Kritisk læsning</h3><ul>
+      <li>Åbningsdage er aflæst 22. december 2026 og kan være vintertider. Bekræft i maj.</li>
+      <li>Køretider er beregnet uden trafik. Moustiers og Cassis kan let koste over 2 timer.</li>
+      <li>Vandring vurderes kun ud fra vejr, UV og luft. Trafiklyset kender ikke skovens adgangsstatus.</li>
+      <li>Dagsplanen er en vurdering og bygger ikke på jeres budget, form eller flytider.</li></ul></div>
+    <div><h3>Hvor data kommer fra</h3><ul>
+      <li><i class="dot g"></i> Vejr, UV, luft og hav: <a href="https://open-meteo.com/">Open-Meteo</a>, reserve <a href="https://www.met.no/">MET Norway</a></li>
+      <li><i class="dot g"></i> Kort, luftfoto og ruter: <a href="https://geoservices.ign.fr/">IGN Géoplateforme</a></li>
+      <li><i class="dot g"></i> Brændstof: <a href="https://data.economie.gouv.fr/">data.economie.gouv.fr</a></li>
+      <li><i class="dot g"></i> Varmepunkter: <a href="https://forest-fire.emergency.copernicus.eu/">EFFIS, Copernicus</a></li>
+      <li><i class="dot g"></i> Skovadgang: <a href="https://www.risque-prevention-incendie.fr/var">Préfet du Var</a></li>
+      <li><i class="dot g"></i> Vandreruter: <a href="https://circuits.esterel-cotedazur.com/">Estérel Côte d'Azur</a></li>
+      <li><i class="dot g"></i> Alarm og brand: <a href="https://www.ecologie.gouv.fr/en/forest-fires-and-wildfires">ecologie.gouv.fr (engelsk)</a></li>
+      <li><i class="dot y"></i> Adresser, telefon og åbningsdage: Google Maps</li>
+      <li><i class="dot y"></i> Trafik: Waze. Køretider: OSRM og OpenStreetMap</li>
+      <li><i class="dot y"></i> 3D-højdedata: Mapzen Terrain Tiles</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><b>615 Boulevard de la Bergerie, 83530 Agay, Saint-Raphaël</b></p><p class="small">Statisk indhold opdateret 22. december 2026. Live-data hentes, når siden åbnes.</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const HOME={lat:43.43402,lon:6.87549,adr:"615 Boulevard de la Bergerie, 83530 Saint-Raphaël, France"};
+const TRIP=["2027-05-27","2027-05-28","2027-05-29","2027-05-30"], DN=["Torsdag 27.","Fredag 28.","Lørdag 29.","Søndag 30."];
+const store={get(k){try{return JSON.parse(localStorage.getItem("eliten:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("eliten:"+k,JSON.stringify(v))}catch(e){}}};
+const T={vin:["Vin","#8E1B4C","V"],mad:["Mad","#B24A00","M"],vandring:["Vandring","#00694A","H"],gaatur:["Gåture","#0A6E8A","G"],marked:["Markeder","#7A5C00","T"],praktisk:["Praktisk","#4B606B","P"]};
+
+/* o = åbent to,fr,lø,sø. 1 ja, 0 nej, 2 ukendt. min/km: OSRM uden trafik */
+const P=[
+{id:"clos",t:"vin",n:"Clos des Roses",k:"Vingård og restaurant, Fréjus",la:43.45873,lo:6.7462,min:26,km:18,o:[1,1,1,0],tel:"+33494527277",s:"y",x:"Smagning og frokost samme sted. Det nemmeste vinstop fra huset.",tip:"Kort over ejendommen til egen rundtur kan fås i smagelokalet."},
+{id:"planes",t:"vin",n:"Domaine des Planes",k:"Vingård, Roquebrune",la:43.41208,lo:6.66742,min:39,km:24,o:[1,1,0,0],tel:"+33498114900",s:"y",x:"Rosé, hvid og rød med udsigt mod både bugten og Estérel.",tip:"Lukker for middag ca. kl. 12.30-14.30. Kun hverdage."},
+{id:"vaudois",t:"vin",n:"Château Vaudois",k:"Vingård, Roquebrune",la:43.40301,lo:6.69419,min:32,km:21,o:[1,1,0,0],tel:"+33494814941",s:"y",x:"Rundvisning og smagning på engelsk efter aftale.",tip:"Bestil. Der er få medarbejdere, og prisen på pakker bør aftales skriftligt."},
+{id:"bouverie",t:"vin",n:"Domaine de la Bouverie",k:"Vingård, Roquebrune",la:43.51413,lo:6.63721,min:45,km:31,o:[1,1,1,0],tel:"+33494440081",s:"y",x:"Både rød, hvid og rosé i roligt landskab under klippen ved Roquebrune.",tip:"Kan kombineres med Fayence."},
+{id:"broc",t:"vin",n:"Château Font du Broc",k:"Vingård og dyb kælder, Les Arcs",la:43.47829,lo:6.49735,min:49,km:43,o:[1,1,1,0],tel:"+33494474820",s:"y",x:"Imponerende underjordisk kælder og smuk ejendom.",tip:"Spørg efter formiddagens rundvisning, når I bestiller."},
+{id:"roseline",t:"vin",n:"Château Sainte Roseline",k:"Vin og Chagall, Les Arcs",la:43.4743,lo:6.51373,min:44,km:41,o:[1,2,1,1],tel:"+33494995030",s:"y",x:"Vinslot med kapel, hvor man kan se en stor mosaik af Marc Chagall.",tip:"En af få vingårde med søndagsåbent. Bekræft fredag."},
+{id:"maison",t:"vin",n:"Maison des Vins",k:"Fælles vinhus, Les Arcs",la:43.44632,lo:6.47,min:47,km:44,o:[1,1,1,0],tel:"+33494995020",s:"y",x:"Stort udvalg fra hele Côtes de Provence og smagning af skiftende vine.",tip:"Godt sted at købe med hjem uden at køre rundt."},
+{id:"bellet",t:"vin",n:"Château de Bellet",k:"Vingård i Nice",la:43.74878,lo:7.20997,min:78,km:67,o:[1,1,1,0],tel:"+33493378157",s:"y",x:"Et af Frankrigs små vinområder, inde i Nice kommune.",tip:"Passer med ankomst eller hjemrejse over Nice, dog ikke søndag."},
+{id:"canadel",t:"vin",n:"Château Canadel",k:"Bandol-vin, Le Castellet",la:43.1715,lo:5.77418,min:104,km:129,o:[1,1,0,0],tel:"+33494984010",s:"y",x:"Kraftig Bandol på mourvèdre. Den bedste grund til en lang vindag.",tip:"Lukket lørdag og søndag. Skal lægges fredag."},
+{id:"barbey",t:"vin",n:"Château Barbeyrolles",k:"Vingård ved Saint-Tropez, Gassin",la:43.23715,lo:6.59374,min:65,km:50,o:[1,1,0,0],tel:"+33494563358",s:"y",x:"Rosé på Saint-Tropez-halvøen, tæt på landsbyen Gassin.",tip:"Trafikken til Saint-Tropez kan fordoble køretiden."},
+{id:"matuzia",t:"mad",n:"La Villa Matuzia",k:"Fransk og middelhav, Agay",la:43.43488,lo:6.85656,min:5,km:2.6,o:[1,1,1,1],tel:"+33494827995",s:"y",x:"Gårdhave væk fra strandvejen. Oplagt til den første aften.",tip:"Frokost og aften onsdag-søndag. Bestil bord."},
+{id:"zama",t:"mad",n:"Zamá",k:"Strandrestaurant, Agay",la:43.43446,lo:6.86423,min:4,km:1.9,o:[1,1,1,1],tel:"+33494827049",s:"y",x:"Frokost over for stranden, få minutter fra huset.",tip:"Kun frokost ifølge de aktuelle tider."},
+{id:"mie",t:"mad",n:"La Mie Adorée",k:"Bager, Agay",la:43.43304,lo:6.85764,min:5,km:2.6,o:[1,1,1,1],tel:"+33494171433",s:"y",x:"Brød, sandwich til vandreturen og kaffe fra tidlig morgen.",tip:"Køb pan bagnat eller quiche til madpakken."},
+{id:"loudet",t:"mad",n:"Bistrot Loudet",k:"Fisk ved kysten, Boulouris",la:43.41458,lo:6.80685,min:13,km:8.5,o:[1,1,1,1],tel:"+33494966012",s:"y",x:"Dyrt fiskested med stor havudsigt.",tip:"Fisk sælges efter vægt. Spørg om samlet pris før bestilling."},
+{id:"moulerie",t:"mad",n:"La P'tite Moulerie",k:"Moules-frites, Saint-Raphaël",la:43.42451,lo:6.76494,min:20,km:13,o:[1,1,1,1],tel:"+33494951143",s:"y",x:"Muslinger på flere måder ved den gamle havn.",tip:"Aften kun fredag og lørdag."},
+{id:"fontaine",t:"mad",n:"La Fontaine",k:"Fisk, Santa Lucia-havnen",la:43.41398,lo:6.77932,min:18,km:11,o:[1,1,1,1],tel:"+33659325884",s:"y",x:"Mindre fiskerestaurant med udsigt over lystbådene.",tip:"Primært fransk ved bordet. Brug sætningerne i guiden."},
+{id:"copains",t:"mad",n:"Les Copains d'Abord",k:"Bistro, Fréjus",la:43.43239,lo:6.73558,min:24,km:16,o:[1,1,1,0],tel:"+33680785079",s:"y",x:"Klassisk bistromad i den gamle by, tæt på de romerske ruiner.",tip:"Lørdag kun til ca. kl. 16."},
+{id:"marea",t:"mad",n:"La Maréa",k:"Fisk og skaldyr, Théoule",la:43.48494,lo:6.93276,min:21,km:13,o:[1,1,1,1],tel:"+33493751903",s:"y",x:"Finere fiskekøkken for enden af den flotteste del af Corniche d'Or.",tip:"Køreturen er halvdelen af oplevelsen. Spørg om bouillabaisse på forhånd."},
+{id:"comptoir",t:"mad",n:"Le Comptoir de la Mer",k:"Østers og fangst, Théoule",la:43.5068,lo:6.94115,min:32,km:19,o:[1,1,0,0],tel:"+33624138725",s:"y",x:"Lille sted med østers, tatar og dagens fangst.",tip:"Kun frokost, og lukket i weekenden."},
+{id:"gloire",t:"mad",n:"La Gloire de Mon Père",k:"Torvefrokost, Seillans",la:43.63581,lo:6.64274,min:62,km:54,o:[0,1,1,1],tel:"+33494601865",s:"y",x:"Provencalsk køkken på et skyggefuldt torv ved springvandet.",tip:"Lukket torsdag."},
+{id:"mons",t:"mad",n:"Auberge Provençale",k:"Udsigtsfrokost, Mons",la:43.68967,lo:6.71396,min:72,km:63,o:[1,1,1,1],tel:"+33494763833",s:"y",x:"Terrasse i en bjerglandsby med udsigt ned mod kysten.",tip:"Bjergveje det sidste stykke. Køligere end ved havet."},
+{id:"loup",t:"mad",n:"Auberge des Gorges du Loup",k:"Kløftfrokost, Tourrettes-sur-Loup",la:43.71879,lo:6.99268,min:79,km:54,o:[1,1,1,1],tel:"+33493593801",s:"y",x:"Frokost ved Loup-kløften mellem Gourdon og Tourrettes.",tip:"Kun frokost."},
+{id:"dramont",t:"vandring",n:"Cap Dramont rundt",k:"3,8 km, 2 timer, 151 højdemeter, let",la:43.41458,lo:6.84835,min:9,km:5.4,o:[1,1,1,1],s:"g",x:"Røde klipper, udsigt til Île d'Or og havnen i Poussaï. Bedste korte tur.",tip:"Start kl. 8 fra Plage du Camp Long. Frokost i Poussaï eller Agay."},
+{id:"rastel",t:"vandring",n:"Rastel d'Agay",k:"7 km tur-retur, ca. 2 timer",la:43.43304,lo:6.85764,min:5,km:2.6,o:[1,1,1,1],s:"g",x:"Husbjerget over Agay med udsigt over bugten og hele Estérel.",tip:"Start i Agay by. Frokost på strandvejen bagefter."},
+{id:"caproux",t:"vandring",n:"Lille tur om Cap Roux",k:"4,3 km, 2 timer, 380 højdemeter, middel",la:43.45905,lo:6.89699,min:22,km:10,o:[1,1,1,1],s:"g",x:"Orienteringsbord på toppen og Saint-Honorat-grotten. Stejlt og stenet.",tip:"Ikke en let tur. Kræver vandresko og tidlig start fra Sainte-Baume."},
+{id:"ours",t:"vandring",n:"Pic de l'Ours",k:"2,3 km rundt, ca. 1,5 time",la:43.47616,lo:6.90554,min:30,km:14,o:[1,1,1,1],s:"g",x:"Kort, men stejl top på 492 m med udsigt fra Cannes til Alperne.",tip:"Start ved Col Notre-Dame. Vejen dertil kan være lukket. Tjek samme dag."},
+{id:"belle",t:"vandring",n:"Perthus fra Belle Barbe",k:"Let dalvandring, vælg selv længde",la:43.45629,lo:6.86876,min:13,km:6.6,o:[1,1,1,1],s:"y",x:"Rød kløft og bæk med bred sti i starten.",tip:"Lac de l'Écureuil er ofte tørlagt. Gå for landskabet, ikke for søen."},
+{id:"moustiers",t:"vandring",n:"Moustiers-Sainte-Marie",k:"Klippeby og kapel, Verdon",la:43.8469,lo:6.2219,min:118,km:105,o:[1,1,1,1],s:"r",x:"Landsby mellem to klipper. Trappestien til kapellet Notre-Dame de Beauvoir er en kort, stejl tur.",tip:"Afgang senest kl. 8. Den kendte Blanc-Martel-sti er lang, svær og var delvist spærret i 2026."},
+{id:"croix",t:"gaatur",n:"Lac de Sainte-Croix",k:"Turkis sø og frokost ved vandet",la:43.81967,lo:6.22606,min:113,km:101,o:[1,1,1,1],tel:"+33662174605",s:"y",x:"Bad eller elbåd ved indsejlingen til Verdon-kløften. Brasserie du Petit Lac ligger tæt på.",tip:"Læg den samme dag som Moustiers."},
+{id:"antheor",t:"gaatur",n:"Calanque d'Anthéor",k:"Strand under jernbaneviadukten",la:43.43739,lo:6.89248,min:8,km:4.7,o:[1,1,1,1],s:"y",x:"Klart vand mellem røde klipper. God til bad og snorkling.",tip:"Få p-pladser. Kom før kl. 10."},
+{id:"frejus",t:"gaatur",n:"Det romerske Fréjus",k:"Gammel by, arena og katedral",la:43.4324,lo:6.7356,min:24,km:16,o:[1,1,1,1],s:"r",x:"Flad bytur på 1-2 timer. Bedste alternativ, når skoven er lukket.",tip:"Marked i centrum lørdag formiddag."},
+{id:"fayence",t:"gaatur",n:"Fayence",k:"Bakkeby med marked",la:43.6238,lo:6.6951,min:56,km:49,o:[1,1,1,1],s:"y",x:"Stejle gyder og marked torsdag og lørdag formiddag.",tip:"Start her lørdag, og kør videre til Seillans."},
+{id:"seillans",t:"gaatur",n:"Seillans",k:"Brostensby med torv",la:43.6358,lo:6.6427,min:62,km:54,o:[1,1,1,1],s:"r",x:"En times rolig tur op gennem den gamle by.",tip:"Frokost på La Gloire de Mon Père."},
+{id:"honorat",t:"gaatur",n:"Île Saint-Honorat",k:"Klosterø ud for Cannes",la:43.5503,lo:7.0128,min:52,km:29,o:[1,1,1,1],tel:"+33492995420",s:"y",x:"Båd fra Cannes, stille kyststi og munkenes egen vin.",tip:"Toget fra Agay til Cannes tager ca. 26 min. og sparer parkering."},
+{id:"antibes",t:"gaatur",n:"Antibes",k:"Gammel by og Marché Provençal",la:43.5812,lo:7.128,min:63,km:46,o:[1,1,1,1],s:"y",x:"Overdækket marked om formiddagen og tur på bymuren ved havet.",tip:"Kan nås med tog fra Agay."},
+{id:"stpaul",t:"gaatur",n:"Saint-Paul-de-Vence",k:"Kunstnerby på en bakke",la:43.6967,lo:7.1221,min:72,km:56,o:[1,1,1,1],s:"r",x:"Bymur, gallerier og Fondation Maeght.",tip:"Kom før kl. 10 eller efter kl. 16."},
+{id:"gourdon",t:"gaatur",n:"Gourdon",k:"Ørnerede over Loup-dalen",la:43.7208,lo:6.9789,min:77,km:56,o:[1,1,1,1],s:"r",x:"Lille by på klippekant med udsigt til kysten.",tip:"Kombinér med Tourrettes-sur-Loup."},
+{id:"tourrettes",t:"gaatur",n:"Tourrettes-sur-Loup",k:"Middelalderby",la:43.7163,lo:7.0587,min:82,km:64,o:[1,1,1,1],s:"r",x:"Håndværkere og smalle gyder i en mindre turistet by end Saint-Paul.",tip:"Frokost ved Loup-kløften på vejen."},
+{id:"rayol",t:"gaatur",n:"Domaine du Rayol",k:"Botanisk have ved havet",la:43.1557,lo:6.4803,min:84,km:65,o:[2,2,2,2],s:"r",x:"Middelhavshaver ned til en bugt. En rolig halvdagstur.",tip:"Åbningstid er ikke bekræftet. Tjek havens egen side."},
+{id:"monaco",t:"gaatur",n:"Monaco",k:"Bystat og kasino",la:43.7384,lo:7.4246,min:90,km:84,o:[1,1,1,1],s:"y",x:"Banen til Formel 1 er under opbygning, for løbet køres 3.-6. juni 2027.",tip:"Regn med afspærringer. Tag toget."},
+{id:"menton",t:"gaatur",n:"Menton",k:"Citronby ved Italien",la:43.7765,lo:7.5,min:95,km:93,o:[1,1,1,1],s:"r",x:"Pastelfarvet by, haver og italiensk præget mad.",tip:"Tog er bedre end bil på en travl lørdag."},
+{id:"cassis",t:"gaatur",n:"Cassis",k:"Havn og calanques",la:43.2145,lo:5.5385,min:118,km:161,o:[1,1,1,1],s:"r",x:"Hvide kalkklipper og hvidvin med eget områdenavn.",tip:"I yderkanten af 2 timer. Adgang til calanques kan være reguleret."},
+{id:"republique",t:"marked",n:"Marché République",k:"Fødevaremarked, Saint-Raphaël",la:43.42556,lo:6.76998,min:19,km:12,o:[1,1,1,1],s:"g",x:"Grønt, ost, fisk og østers. Åbent formiddag til kl. 13.",tip:"Søndag er der ofte aperitif-stemning ved boderne."},
+{id:"frejusm",t:"marked",n:"Fréjus centrum",k:"Provencalsk marked",la:43.4324,lo:6.7356,min:24,km:16,o:[0,0,1,0],s:"g",x:"Marked onsdag og lørdag formiddag i den gamle by.",tip:"Søndag er markedet ved Fréjus-Plage."},
+{id:"spar",t:"praktisk",n:"Spar Le Dramont",k:"Nærmeste indkøb mod vest",la:43.4186,lo:6.84989,min:8,km:4.9,o:[1,1,1,1],tel:"+33494820152",s:"y",x:"Basisvarer og brød. Dyrere end de store supermarkeder i Fréjus.",tip:"Utile i Cap Estérel er et alternativ, 6 min. væk."},
+{id:"apotek",t:"praktisk",n:"Pharmacie de l'Estérel",k:"Apotek, Agay",la:43.43294,lo:6.8577,min:5,km:2.6,o:[1,1,1,0],tel:"+33494820028",s:"y",x:"Det grønne kors ved strandvejen. Middagslukket.",tip:"Uden for åbningstid: ring 3237 eller spørg 15."},
+{id:"chi",t:"praktisk",n:"Skadestue, CHI Fréjus",k:"Hospital, døgnåbent",la:43.43813,lo:6.75359,min:21,km:15,o:[1,1,1,1],tel:"+33494402100",s:"y",x:"Nærmeste hospital med akutmodtagelse.",tip:"Ring 15 eller 112 først ved alvorlig sygdom."}
+];
+const dir=(p,mode="driving")=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(HOME.adr)}&destination=${p.la},${p.lo}&travelmode=${mode}`;
+const earth=(la,lo,d=1600)=>`https://earth.google.com/web/@${la},${lo},60a,${d}d,35y,20h,62t,0r`;
+const zone=p=>p.min<=15?"near":p.min<60?"":"far";
+const tmin=m=>m<60?m+" min.":Math.floor(m/60)+" t. "+String(m%60).padStart(2,"0");
+const da=(n,d=0)=>n==null||isNaN(n)?"–":Number(n).toLocaleString("da-DK",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- hero ---------- */
+(()=>{const w=innerWidth>innerHeight,W=w?1600:900,H=w?900:1300,mpp=w?3.6:3.4,cx=764900,cy=5380150;
+$("#heroimg").src=`https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=${[cx-W*mpp/2,cy-H*mpp/2,cx+W*mpp/2,cy+H*mpp/2]}&WIDTH=${W}&HEIGHT=${H}&FORMAT=image/jpeg`;
+$("#homedir").href=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(HOME.adr)}&travelmode=driving`;
+const d=Math.ceil((Date.parse("2027-05-27T00:00+02:00")-Date.now())/864e5);
+$("#count").textContent=d>1?`${d} dage til afrejse`:d===1?"Afrejse i morgen":Date.now()<Date.parse("2027-05-31T00:00+02:00")?"Se status i dag":"Turen er slut";})();
+
+/* ---------- live-data ---------- */
+async function get(url,ms=12000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+/* henter live, falder tilbage til senest gemte og siger det ærligt */
+async function live(key,fn){try{const d=await fn(),v={d,at:Date.now()};store.set(key,v);return{...v,fresh:true}}
+  catch(e){const o=store.get(key);if(o)return{...o,fresh:false};throw e}}
+const stamp=(r,src)=>`<p class="stamp"><i class="dot ${r.fresh?"g":"y"}"></i> ${r.fresh?"Hentet":"Gemt"} ${new Date(r.at).toLocaleString("da-DK",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}. ${src}</p>`;
+const fail=(link,name)=>`<p>Data kan ikke hentes lige nu.</p><p><a target="_blank" rel="noopener" href="${link}">Åbn ${name}</a></p>`;
+const paris=(d=new Date())=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+const parisH=(d=new Date())=>+new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hour:"2-digit",hour12:false}).format(d)%24;
+const WMO=c=>c==null?"":c===0?"Klart":c<=2?"Let skyet":c===3?"Overskyet":c<=48?"Tåge":c<=57?"Støvregn":c<=67?"Regn":c<=77?"Sne":c<=82?"Byger":c<=86?"Snebyger":"Torden";
+const MET=s=>!s?"":/thunder/.test(s)?"Torden":/snow|sleet/.test(s)?"Sne":/rain/.test(s)?"Regn":/fog/.test(s)?"Tåge":/partly|fair/.test(s)?"Let skyet":/clear/.test(s)?"Klart":"Overskyet";
+const compass=d=>d==null?"":["nord","nordøst","øst","sydøst","syd","sydvest","vest","nordvest"][Math.round(d/45)%8];
+
+async function weather(){
+  const L=`latitude=${HOME.lat}&longitude=${HOME.lon}&timezone=Europe%2FParis`;
+  try{const j=await get(`https://api.open-meteo.com/v1/forecast?${L}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m&hourly=uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max,sunrise,sunset&forecast_days=16`);
+    const c=j.current,D=j.daily;
+    return{src:"Open-Meteo",now:{t:c.temperature_2m,f:c.apparent_temperature,x:WMO(c.weather_code),storm:c.weather_code>=95,w:c.wind_speed_10m,g:c.wind_gusts_10m,dir:c.wind_direction_10m},
+      uv:j.hourly.time.map((t,i)=>[t,j.hourly.uv_index[i]]).filter(a=>a[0].startsWith(paris())).map(a=>a[1]),
+      days:D.time.map((t,i)=>({t,x:WMO(D.weather_code[i]),hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],uv:D.uv_index_max[i],r:D.precipitation_sum[i],p:D.precipitation_probability_max[i],g:D.wind_gusts_10m_max[i],sr:D.sunrise[i].slice(11),ss:D.sunset[i].slice(11)}))};
+  }catch(e){
+    const j=await get(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=43.434&lon=6.875`),S=j.properties.timeseries,n=S[0].data,i=n.instant.details,by={},uv=Array(24).fill(0);
+    for(const s of S){const d=new Date(s.time),k=paris(d),q=s.data.instant.details,b=by[k]??={t:k,hi:-99,lo:99,uv:null,r:0,p:null,g:null,x:""};
+      b.hi=Math.max(b.hi,q.air_temperature);b.lo=Math.min(b.lo,q.air_temperature);
+      const u=q.ultraviolet_index_clear_sky;if(u!=null){b.uv=Math.max(b.uv??0,u);if(k===paris())uv[parisH(d)]=u}
+      const one=s.data.next_1_hours,six=s.data.next_6_hours;b.r+=(one||six)?.details?.precipitation_amount||0;
+      if(!b.x||parisH(d)<=13)b.x=MET((s.data.next_12_hours||six||one)?.summary?.symbol_code)||b.x}
+    return{src:"MET Norway",now:{t:i.air_temperature,f:null,x:MET((n.next_1_hours||n.next_6_hours)?.summary?.symbol_code),storm:/thunder/.test(n.next_1_hours?.summary?.symbol_code||""),w:i.wind_speed*3.6,g:i.wind_speed_of_gust?i.wind_speed_of_gust*3.6:null,dir:i.wind_from_direction},uv,days:Object.values(by)};
+  }}
+const air=()=>get(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${HOME.lat}&longitude=${HOME.lon}&current=european_aqi,pm10,pm2_5,ozone,nitrogen_dioxide,dust,grass_pollen,olive_pollen&timezone=Europe%2FParis`).then(j=>j.current);
+const sea=()=>get("https://marine-api.open-meteo.com/v1/marine?latitude=43.42&longitude=6.89&current=wave_height,sea_surface_temperature&timezone=Europe%2FParis").then(j=>j.current);
+const vigil=()=>get("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/weatherref-france-vigilance-meteo-departement/records?limit=40&where=domain_id%3D%2283%22").then(j=>j.results);
+const fuelq=()=>get("https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/prix-des-carburants-en-france-flux-instantane-v2/records?limit=40&where="+encodeURIComponent("within_distance(geom,geom'POINT(6.8755 43.434)',15km)")).then(j=>j.results.map(r=>({a:r.adresse,b:r.ville,g:r.gazole_prix,gt:r.gazole_maj,e:r.e10_prix,et:r.e10_maj,la:r.geom?.lat,lo:r.geom?.lon})));
+
+const AQ=[[20,"God"],[40,"Rimelig"],[60,"Moderat"],[80,"Dårlig"],[100,"Meget dårlig"],[1e9,"Ekstremt dårlig"]];
+const PH={vent:"vind",pluie:"regn","pluie-inondation":"regn og oversvømmelse",orages:"torden",crues:"oversvømmelse","neige / verglas":"sne og is",canicule:"hedebølge","grand froid":"kulde",avalanches:"laviner","vagues-submersion":"høje bølger"};
+const uvtxt=u=>u<3?"Lav. Solbriller er nok.":u<6?"Moderat. Solcreme og hat.":u<8?"Høj. Søg skygge kl. 12-16.":"Meget høj. Gå tidligt, faktor 50, skygge kl. 11-16.";
+
+async function load(){
+  $("#refresh").disabled=true;
+  const [w,a,s,v,f]=await Promise.allSettled([live("w",weather),live("a",air),live("s",sea),live("v",vigil),live("f",fuelq)]);
+  const W=w.value,A=a.value; let vig=null;
+  if(W){const n=W.d.now,t=W.d.days.find(x=>x.t===paris());
+    $("#wx").innerHTML=`<div class="big">${da(n.t)} °C</div><p>${n.x}. Vind ${da(n.w)} km/t fra ${compass(n.dir)}${n.g!=null?`, vindstød ${da(n.g)} km/t`:""}.</p>${t&&t.sr?`<p class="small">Sol op ${t.sr}, ned ${t.ss}</p>`:""}${stamp(W,W.d.src)}`;
+    const u=W.d.uv||[],m=Math.max(0,...u.filter(x=>x!=null)),cur=u[parisH()];
+    $("#uv").innerHTML=`<div class="big">${da(m,m%1?1:0)} <span class="small muted">højeste i dag</span></div><p>${uvtxt(m)}</p><div class="uv" role="img" aria-label="UV time for time, højest ${da(m,1)}">${u.slice(6,21).map(x=>`<span class="${x>=8?"v":x>=6?"h":x>=3?"m":""}" style="height:${Math.max(3,(x||0)/11*100)}%"></span>`).join("")}</div><div class="axis"><span>kl. 6</span><span>13</span><span>20</span></div>${stamp(W,W.d.src+(cur!=null?`. Nu: ${da(cur,1)}`:""))}`;
+  }else{const l=fail("https://meteofrance.com/previsions-meteo-france/saint-raphael/83700","Météo-France");$("#wx").innerHTML=l;$("#uv").innerHTML=l}
+  if(A){const q=A.d.european_aqi;$("#aq").innerHTML=`<div class="big">${da(q)} <span class="small">${q==null?"":AQ.find(x=>q<=x[0])[1]}</span></div><p>PM2,5 ${da(A.d.pm2_5,1)}, ozon ${da(A.d.ozone)}, støv ${da(A.d.dust)} µg/m³.</p><p class="small">Pollen: græs ${da(A.d.grass_pollen)}, oliven ${da(A.d.olive_pollen)} pr. m³</p>${stamp(A,"CAMS via Open-Meteo, modelberegnet")}`}
+  else $("#aq").innerHTML=fail("https://www.atmosud.org/","AtmoSud");
+  $("#sea").innerHTML=s.value?`<div class="big">${da(s.value.d.sea_surface_temperature,1)} °C</div><p>Bølger ${da(s.value.d.wave_height,1)} m. ${s.value.d.wave_height>=1?"Hold afstand til klipperne.":"Roligt til bad ved strandene."}</p>${stamp(s.value,"Open-Meteo Marine")}`:fail("https://meteofrance.com/meteo-plages","Météo-France strandvejr");
+  if(v.value){const act=v.value.d.filter(x=>x.product_datetime),nt=Math.max(0,...act.map(x=>Date.parse(x.product_datetime))),old=(Date.now()-nt)/36e5>30;
+    if(old)$("#vig").innerHTML=`<p><b>Status ukendt.</b> Det åbne datasæt er senest opdateret ${nt?new Date(nt).toLocaleDateString("da-DK"):"for længe siden"} og bruges derfor ikke.</p><p><a target="_blank" rel="noopener" href="https://vigilance.meteofrance.fr/en">Åbn Météo-France Vigilance</a></p>`;
+    else{const hot=act.filter(x=>x.color_id>1);vig=Math.max(1,...act.map(x=>x.color_id));
+      $("#vig").innerHTML=`<div class="big">${["","Grøn","Gul","Orange","Rød"][vig]}</div><p>${hot.length?[...new Set(hot.map(x=>(PH[x.phenomenon]||x.phenomenon)+(x.echeance==="J1"?" i morgen":" i dag")))].join(", "):"Ingen aktive varsler."}</p><p><a target="_blank" rel="noopener" href="https://vigilance.meteofrance.fr/en">Se kortet på engelsk</a></p>${stamp(v.value,"Météo-France")}`}
+  }else $("#vig").innerHTML=fail("https://vigilance.meteofrance.fr/en","Météo-France Vigilance");
+  if(f.value){const lim=Date.now()-7*864e5,best=(k,t)=>f.value.d.filter(x=>x[k]&&Date.parse(x[t])>lim).sort((x,y)=>x[k]-y[k])[0],e=best("e","et"),g=best("g","gt"),row=(l,x,k)=>x?`<p><b>${l} ${da(x[k],2)} €</b><br><a target="_blank" rel="noopener" href="${dir({la:x.la,lo:x.lo})}">${esc(x.a)}, ${esc(x.b)}</a></p>`:"";
+    $("#fuel").innerHTML=(row("Benzin E10",e,"e")+row("Diesel",g,"g")||"<p>Ingen priser fra de sidste 7 dage.</p>")+stamp(f.value,"Den franske stat")}
+  else $("#fuel").innerHTML=fail("https://www.prix-carburants.gouv.fr/","prix-carburants.gouv.fr");
+  verdict(W,A,vig,s.value);days(W);$("#refresh").disabled=false;
+}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Regler er bevidst enkle og synlige. Skovadgang vurderes aldrig automatisk. */
+function verdict(W,A,vig,S){
+  const el=$("#verdict"),box=el.lastElementChild,why=[];let lv=0;const add=(l,t)=>{lv=Math.max(lv,l);why.push(t)};
+  if(!W){el.className="verdict";box.innerHTML="<strong>Ingen vurdering uden vejrdata</strong><p>Brug de officielle links under Beredskab, før I går i skoven.</p>";return}
+  const n=W.d.now,t=W.d.days.find(x=>x.t===paris())||{},g=Math.max(n.g||0,t.g||0),uv=t.uv??Math.max(0,...(W.d.uv||[0]));
+  if(vig>=4)add(2,"Rød varsling i Var. Bliv ved huset."); else if(vig===3)add(2,"Orange varsling i Var. Udsæt ture i naturen."); else if(vig===2)add(1,"Gul varsling i Var. Læs hvad den gælder.");
+  if(n.storm||t.x==="Torden")add(2,"Torden i prognosen. Gå ikke på toppe eller klippestier.");
+  if(g>=70)add(2,`Vindstød op til ${da(g)} km/t. Undgå skov og klipper.`); else if(g>=50)add(1,`Vindstød op til ${da(g)} km/t. Vælg by eller lav kyst frem for top.`);
+  if(t.hi>=33)add(2,`${da(t.hi)} °C. Drop vandring midt på dagen.`); else if(t.hi>=28)add(1,`${da(t.hi)} °C. Gå før kl. 10.`);
+  if(uv>=8)add(1,`UV ${da(uv)}. Undgå åben sol kl. 11-16.`);
+  if(A&&A.d.european_aqi>80)add(2,"Dårlig luft. Hold jer inde, og tjek for brandrøg."); else if(A&&A.d.european_aqi>60)add(1,"Luften er dårlig for følsomme personer.");
+  if(t.r>=5)add(1,`${da(t.r)} mm regn. Klippestier bliver glatte.`);
+  if(S&&S.d.wave_height>=1.25)add(1,"Høje bølger. Hold afstand til klippekanten.");
+  if(!W.fresh)add(1,"Vejrdata er gemte og kan være forældede.");
+  el.className="verdict "+["ok","warn","bad"][lv];
+  box.innerHTML=`<strong>${["Vejret er fint til vandring","Tag af sted med omtanke","Udsæt vandringen"][lv]}</strong>${why.length?`<ul>${why.map(x=>`<li>${x}</li>`).join("")}</ul>`:"<p>Vind, varme, UV og luft ligger under guidens grænser.</p>"}<p style="margin-top:8px"><b>Mangler altid:</b> <a target="_blank" rel="noopener" href="https://www.risque-prevention-incendie.fr/var">tjek skovens adgangsstatus</a> selv${vig==null?", og læs den <a target='_blank' rel='noopener' href='https://vigilance.meteofrance.fr/en'>officielle vejrvarsling</a>":""}.</p>`;
+}
+/* ERA5 via Open-Meteo, 27.-30. maj 2022, 2024, 2025, 2026: maks, min, regn, vindstød */
+const HIST=[[[30.9,21.7,21.7,30.3],[19.5,13.8,14.6,18.1],[0,0,.7,0],[39,28,41,32]],[[27.9,22.7,25.4,26.7],[17.1,12.9,14.1,18.2],[0,0,0,0],[36,32,55,54]],[[24.9,24.3,27.8,28.2],[18.6,14.7,15.5,18.3],[1.1,0,0,0],[58,38,36,41]],[[23.6,23.1,27.4,28.6],[18.4,16.2,16.7,18],[.4,0,0,0],[38,54,34,38]]];
+function days(W){let any=false;
+  $("#days").innerHTML=TRIP.map((d,i)=>{const f=W&&W.d.days.find(x=>x.t===d);
+    if(f){any=true;return`<div class="day"><b>${DN[i]} maj</b><div class="t">${da(f.hi)}° / ${da(f.lo)}°</div><p class="small">${f.x}. Regn ${da(f.r,1)} mm. UV ${da(f.uv)}.${f.g!=null?` Vindstød ${da(f.g)} km/t.`:""}</p></div>`}
+    const h=HIST[i],r=a=>`${da(Math.min(...a))}-${da(Math.max(...a))}`;
+    return`<div class="day"><b>${DN[i]} maj</b><div class="t">${r(h[0])}°</div><p class="small">Nat ${r(h[1])}°. Regn højst ${da(Math.max(...h[2]),1)} mm. Vindstød op til ${da(Math.max(...h[3]))} km/t.</p></div>`}).join("");
+  $("#dayintro").textContent=any?"Prognose fra vejrtjenesten. Dage uden prognose viser målte år.":"Der findes ingen prognose endnu. Tallene er spændet for samme datoer i 2022, 2024, 2025 og 2026. Prognosen skifter automatisk ind ca. 15 dage før. UV toppede på 7,5-8,3 den 27.-28. maj 2026. Solen går op ca. kl. 5.57 og ned ca. kl. 21.03.";
+}
+$("#refresh").onclick=load;
+
+/* ---------- steder ---------- */
+const F={t:"alle",d:"alle",o:"alle"};let trip=[];
+const mk=(host,key,opts)=>{$(host).innerHTML=opts.map(([v,l])=>`<button class="btn" data-v="${v}" aria-pressed="${v==="alle"}">${l}</button>`).join("");
+  $(host).onclick=e=>{const b=e.target.closest("button");if(!b)return;F[key]=b.dataset.v;[...$(host).children].forEach(c=>c.setAttribute("aria-pressed",c===b));render()}};
+mk("#ftheme","t",[["alle","Alle"],...Object.entries(T).map(([k,v])=>[k,v[0]])]);
+mk("#fdist","d",[["alle","Alle"],["near","Op til 15 min."],["mid","Under en time"],["far","1-2 timer"]]);
+mk("#fday","o",[["alle","Alle dage"],["0","Torsdag"],["1","Fredag"],["2","Lørdag"],["3","Søndag"]]);
+const hit=p=>(F.t==="alle"||p.t===F.t)&&(F.d==="alle"||(zone(p)||"mid")===F.d)&&(F.o==="alle"||p.o[F.o]>0);
+const SRC={g:"Officiel kilde",y:"Google Maps eller kommerciel kilde, dec. 2026",r:"Egen vurdering, bekræft selv"};
+function render(){
+  const L=P.filter(hit).sort((a,b)=>a.min-b.min);
+  $("#n").textContent=L.length?`${L.length} ${L.length===1?"sted":"steder, nærmeste først"}`:"Ingen steder passer. Vælg flere køretider eller en anden dag.";
+  $("#signs").innerHTML=L.map(p=>`<li><details class="sign ${zone(p)}" id="s-${p.id}"><summary><span><span class="nm">${p.n}</span><span class="kind">${p.k}</span></span><span class="tm">${tmin(p.min)}<small>${da(p.km,p.km%1?1:0)} km</small></span></summary>
+  <div class="sbody"><p>${p.x}</p><p><b>Tip:</b> ${p.tip}</p>
+  ${["vin","mad","marked","praktisk"].includes(p.t)||p.o.includes(2)?`<div class="open">${p.o.map((o,i)=>`<span class="${["n","","q"][o]}">${["Tor","Fre","Lør","Søn"][i]}${["<span hidden> lukket</span>",""," ?"][o]}</span>`).join("")}</div>`:""}
+  <p class="src"><i class="dot ${p.s}"></i>${SRC[p.s]}</p>
+  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${dir(p)}">Find vej</a><button class="btn" data-show="${p.id}">Vis på kort</button><button class="btn" data-heli="${p.id}">Helikopter</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+" "+p.la+","+p.lo)}">Tider og fotos</a>${p.tel?`<a class="btn" href="tel:${p.tel}">Ring</a>`:""}<button class="btn" data-add="${p.id}" aria-pressed="${trip.includes(p.id)}">${trip.includes(p.id)?"Fjern fra tur":"Føj til tur"}</button></div></div></details></li>`).join("");
+  if(map)drawPins();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-show],[data-heli],[data-add]");if(!b)return;
+  if(b.dataset.show)showOnMap(b.dataset.show);
+  if(b.dataset.heli){view("heli").then(()=>heliTo(b.dataset.heli));$("#kort").scrollIntoView()}
+  if(b.dataset.add){const id=b.dataset.add,on=!trip.includes(id);trip=on?[...trip,id]:trip.filter(x=>x!==id);if(trip.length>9)trip=trip.slice(0,9);
+    const now=trip.includes(id);b.setAttribute("aria-pressed",now);b.textContent=now?"Fjern fra tur":"Føj til tur";drawTrip()}});
+function drawTrip(){store.set("trip",trip);const L=trip.map(i=>P.find(p=>p.id===i));$("#trip").classList.toggle("on",!!L.length);if(!L.length)return;
+  $("#triptxt").textContent="Tur: "+L.map(p=>p.n).join(", ")+(L.length>=9?" (højst 9 stop)":"");
+  const h=encodeURIComponent(HOME.adr);$("#tripgo").href=`https://www.google.com/maps/dir/?api=1&origin=${h}&destination=${h}&waypoints=${encodeURIComponent(L.map(p=>p.la+","+p.lo).join("|"))}&travelmode=driving`}
+$("#tripclear").onclick=()=>{trip=[];drawTrip();render()};
+$("#tripshare").onclick=async e=>{const u=location.href.split("#")[0]+"#tur="+trip.join(",");try{if(navigator.share)await navigator.share({title:"Eliten: tur",url:u});else{await navigator.clipboard.writeText(u);e.target.textContent="Link kopieret"}}catch(x){if(x.name!=="AbortError")prompt("Kopiér linket",u)}};
+
+/* ---------- kort ---------- */
+let map,pins,route,pinBy={};
+const ign=(layer,fmt,z,o={})=>L.tileLayer(`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&FORMAT=image/${fmt}&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`,{maxNativeZoom:z,maxZoom:19,attribution:"© IGN Géoplateforme",...o});
+function initMap(){
+  if(!window.L){$("#map").innerHTML='<p class="note">Kortet kan ikke hentes. Tjek forbindelsen, og genindlæs siden. "Find vej" virker stadig.</p>';return}
+  map=L.map("map",{scrollWheelZoom:false}).setView([HOME.lat,HOME.lon],12);
+  const plan=ign("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","png",18).addTo(map),orto=ign("ORTHOIMAGERY.ORTHOPHOTOS","jpeg",19),osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  const iso=d=>new Date(Date.now()-d*864e5).toISOString().slice(0,10);
+  const fire=L.tileLayer.wms("https://maps.effis.emergency.copernicus.eu/effis",{layers:"viirs.hs",format:"image/png",transparent:true,version:"1.1.1",time:`${iso(7)}/${iso(0)}`,attribution:"© EFFIS, Copernicus"});
+  L.control.layers({"Kort (IGN)":plan,"Luftfoto (IGN)":orto,"OpenStreetMap":osm},{"Brande, 7 dage":fire}).addTo(map);L.control.scale({imperial:false}).addTo(map);
+  L.marker([HOME.lat,HOME.lon],{icon:L.divIcon({className:"",html:'<div class="mk home">Hus</div>',iconSize:[40,40]}),zIndexOffset:999,title:"Huset",alt:"Huset"}).addTo(map).bindPopup("<b>Huset</b><br>"+HOME.adr);
+  pins=L.layerGroup().addTo(map);drawPins();
+  map.on("popupopen",e=>{const id=e.popup.pid;if(id)drawRoute(P.find(p=>p.id===id))});
+}
+function drawPins(){pins.clearLayers();pinBy={};for(const p of P.filter(hit)){const [n,c,l]=T[p.t],pop=L.popup().setContent(`<b>${p.n}</b><br>${p.k}<br>${tmin(p.min)}, ${da(p.km)} km<br><a target="_blank" rel="noopener" href="${dir(p)}">Find vej i Google Maps</a>`);pop.pid=p.id;
+  pinBy[p.id]=L.marker([p.la,p.lo],{icon:L.divIcon({className:"",html:`<div class="mk" style="background:${c}">${l}</div>`,iconSize:[30,30]}),title:`${p.n} (${n})`,alt:p.n}).bindPopup(pop).addTo(pins)}}
+async function drawRoute(p){if(route)route.remove();try{const j=await get(`https://data.geopf.fr/navigation/itineraire?resource=bdtopo-osrm&start=${HOME.lon},${HOME.lat}&end=${p.lo},${p.la}&profile=car&optimization=fastest&getSteps=false&geometryFormat=geojson`);if(route)route.remove();route=L.geoJSON(j.geometry,{style:{color:"#C4161C",weight:5,opacity:.85}}).addTo(map)}catch(e){}}
+function showOnMap(id){view("map").then(()=>{$("#kort").scrollIntoView();if(!map)return;const p=P.find(x=>x.id===id);map.invalidateSize();map.fitBounds([[HOME.lat,HOME.lon],[p.la,p.lo]],{padding:[60,60],maxZoom:14});pinBy[id]?.openPopup()})}
+
+/* ---------- visninger ---------- */
+async function view(v){$$("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));$$("[data-pane]").forEach(x=>x.hidden=x.dataset.pane!==v);$("#helibar").hidden=v!=="heli";
+  if(v==="map")map?.invalidateSize();
+  if(v==="waze"&&!$("#waze").firstChild)$("#waze").innerHTML='<iframe title="Live-trafik fra Waze" loading="lazy" allowfullscreen src="https://embed.waze.com/iframe?zoom=11&lat=43.47&lon=6.87&pin=1"></iframe>';
+  if(v==="gmap"&&!$("#gmap").firstChild)$("#gmap").innerHTML=`<iframe title="Google Maps ved huset" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(HOME.adr)}&z=14&hl=da&output=embed"></iframe>`;
+  if(v==="heli")await heli()}
+$$("[data-view]").forEach(b=>b.onclick=()=>view(b.dataset.view));
+$("#heroheli").onclick=()=>view("heli");
+
+/* ---------- helikopter: IGN-luftfoto på 3D-terræn ---------- */
+let H,hp,flying=0;const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const STOPS=[["Huset",HOME.lon,HOME.lat,15.2,20,62],["Agay-bugten",6.866,43.431,13.9,-20,64],["Cap Dramont",6.8505,43.4135,14.5,40,66],["Rastel d'Agay",6.868,43.4435,14.2,10,68],["Calanque d'Anthéor",6.89248,43.43739,14.9,-35,66],["Pic du Cap Roux",6.906,43.455,14.1,-60,68],["Pic de l'Ours",6.9055,43.4762,13.8,-150,66],["Huset",HOME.lon,HOME.lat,14.6,200,60]];
+const noHeli=m=>{$("#heli").innerHTML=`<p class="note"><b>${m}</b><br>Brug knappen "Åbn stedet i Google Earth" herunder. Den viser samme udsigt i 3D.</p>`;$("#fly").disabled=true};
+function heli(){return hp??=new Promise(ok=>{
+  $("#helisel").innerHTML=`<option value="hus">Huset</option>`+Object.entries(T).map(([k,v])=>`<optgroup label="${v[0]}">${P.filter(p=>p.t===k).map(p=>`<option value="${p.id}">${p.n}</option>`).join("")}</optgroup>`).join("");
+  $("#earth").href=earth(HOME.lat,HOME.lon,900);
+  const c=document.createElement("canvas");if(!(c.getContext("webgl2")||c.getContext("webgl"))){noHeli("Browseren kan ikke vise 3D.");return ok()}
+  const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css";document.head.append(l);
+  const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js";
+  s.onerror=()=>{noHeli("3D-visningen kunne ikke hentes.");ok()};
+  s.onload=()=>{try{
+    H=new maplibregl.Map({container:"heli",center:[HOME.lon,HOME.lat],zoom:13.6,pitch:62,bearing:20,maxPitch:78,style:{version:8,
+      sources:{o:{type:"raster",tileSize:256,maxzoom:19,attribution:"© IGN Géoplateforme",tiles:["https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}"]},
+      d:{type:"raster-dem",encoding:"terrarium",tileSize:256,maxzoom:13,attribution:"Terræn: Mapzen",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"]}},
+      layers:[{id:"bg",type:"background",paint:{"background-color":"#2b5d78"}},{id:"o",type:"raster",source:"o"}],terrain:{source:"d",exaggeration:1.3},sky:{"sky-color":"#78B4D8","horizon-color":"#DCEBF2","fog-color":"#DCEBF2"}}});
+    H.addControl(new maplibregl.NavigationControl({visualizePitch:true}));H.addControl(new maplibregl.FullscreenControl());
+    const lab=(t,lo,la)=>{const e=document.createElement("div");e.className="hmk";e.textContent=t;new maplibregl.Marker({element:e,anchor:"bottom"}).setLngLat([lo,la]).addTo(H)};
+    lab("Huset",HOME.lon,HOME.lat);STOPS.slice(1,-1).forEach(x=>lab(x[0],x[1],x[2]));
+    ["mousedown","touchstart","wheel"].forEach(ev=>H.on(ev,stop));ok()
+  }catch(e){H=null;noHeli("3D-visningen kunne ikke starte.");ok()}};
+  document.head.append(s)})}
+function stop(){flying++;$("#fly").textContent="Start rundflyvning";$("#fly").dataset.on=""}
+$("#fly").onclick=async()=>{if(!H)return;if($("#fly").dataset.on){H.stop();return stop()}
+  const me=++flying;$("#fly").textContent="Stop rundflyvning";$("#fly").dataset.on="1";
+  for(const [n,lo,la,z,b,p] of STOPS){if(me!==flying)return;$("#earth").href=earth(la,lo);const o={center:[lo,la],zoom:z,bearing:b,pitch:p};
+    if(calm){H.jumpTo(o);await new Promise(r=>setTimeout(r,3000));continue}
+    H.flyTo({...o,duration:7000,curve:1.1,essential:true});await new Promise(r=>setTimeout(r,7100));if(me!==flying)return;
+    H.easeTo({bearing:b+45,duration:5000,easing:t=>t,essential:true});await new Promise(r=>setTimeout(r,5050))}
+  if(me===flying)stop()};
+function heliTo(id){const p=id==="hus"?{la:HOME.lat,lo:HOME.lon}:P.find(x=>x.id===id);$("#helisel").value=id;$("#earth").href=earth(p.la,p.lo);if(!H)return;stop();H[calm?"jumpTo":"flyTo"]({center:[p.lo,p.la],zoom:14.6,pitch:64,bearing:20,duration:5000})}
+$("#helisel").onchange=e=>heliTo(e.target.value);
+
+/* ---------- tjekliste ---------- */
+const C=["<b>Beslut:</b> hvor mange er I, og hvor mange biler?","<b>Beslut:</b> flytider til og fra Nice. De afgør torsdag og søndag.","<b>Beslut:</b> lørdagens tur: Moustiers, Fayence eller Loup.","<b>Beslut:</b> chauffør på vindagen, eller bil med fører.","Pas, kørekort, blåt EU-sygesikringskort og rejseforsikring til alle.","Allergier og medicin samlet i én besked til gruppen.","Bestil lejebil. Spørg om depositum, ekstra fører og betaling af motorvej A8.","Bestil torsdag aften i Agay.","Bestil frokost søndag 30. maj. Det er mors dag i Frankrig.","Bestil vingårde til fredag, og bekræft åbningstider.","Spørg husværten om grillregler, brandslukker, evakueringsvej, skrald, parkering og ro om aftenen.","Pak vandresko, hat, solcreme faktor 50, 2-literflasker, powerbank og badesko.","Hent offline-kort over Agay og Estérel i Google Maps.","Den 12. maj: se den første prognose i guiden.","Den 24. maj: tjek skovveje, brandstatus og togtider igen."];
+const done=store.get("chk")||{};
+$("#check").innerHTML=C.map((t,i)=>`<li><label><input type="checkbox" data-c="${i}" ${done[i]?"checked":""}><span>${t}</span></label></li>`).join("");
+$("#check").onchange=e=>{done[e.target.dataset.c]=e.target.checked;store.set("chk",done)};
+
+/* ---------- start ---------- */
+const m=location.hash.match(/^#tur=([\w,]+)/);
+trip=(m?m[1].split(","):store.get("trip")||[]).filter(i=>P.some(p=>p.id===i)).slice(0,9);
+render();initMap();drawTrip();days(null);load();if(m)$("#steder").scrollIntoView();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$("nav a").forEach(a=>{const on=a.hash==="#"+e.target.id;on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");if(on){const u=a.closest("ul");u.scrollTo({left:a.offsetLeft-60})}})}),{rootMargin:"-30% 0px -65% 0px"});
+$$("main section").forEach(s=>io.observe(s));
+</script>
+<noscript><p style="padding:20px">Guiden kræver JavaScript til kort, steder og live-data.</p></noscript>
+</body>
+</html>
