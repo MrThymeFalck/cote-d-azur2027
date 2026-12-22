@@ -434,7 +434,7 @@ const tmin=m=>m<60?m+" min.":Math.floor(m/60)+" t. "+String(m%60).padStart(2,"0"
 const da=(n,d=0)=>n==null||isNaN(n)?"–":Number(n).toLocaleString("da-DK",{minimumFractionDigits:d,maximumFractionDigits:d});
 
 /* ---------- hero ---------- */
-(()=>{const w=innerWidth>innerHeight,W=w?1600:900,H=w?900:1300,mpp=w?3.6:3.4,cx=764900,cy=5380150;
+(()=>{const w=innerWidth>innerHeight,W=w?1600:900,H=w?900:1300,mpp=w?3.6:3.4,cx=w?763239:764764,cy=w?5377590:5376684;
 $("#heroimg").src=`https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=${[cx-W*mpp/2,cy-H*mpp/2,cx+W*mpp/2,cy+H*mpp/2]}&WIDTH=${W}&HEIGHT=${H}&FORMAT=image/jpeg`;
 $("#homedir").href=`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(HOME.adr)}&travelmode=driving`;
 const d=Math.ceil((Date.parse("2027-05-27T00:00+02:00")-Date.now())/864e5);
@@ -508,6 +508,7 @@ function verdict(W,A,vig,S){
   const el=$("#verdict"),box=el.lastElementChild,why=[];let lv=0;const add=(l,t)=>{lv=Math.max(lv,l);why.push(t)};
   if(!W){el.className="verdict";box.innerHTML="<strong>Ingen vurdering uden vejrdata</strong><p>Brug de officielle links under Beredskab, før I går i skoven.</p>";return}
   const n=W.d.now,t=W.d.days.find(x=>x.t===paris())||{},g=Math.max(n.g||0,t.g||0),uv=t.uv??Math.max(0,...(W.d.uv||[0]));
+  if(n.g==null&&t.g==null)add(1,"Vindstød mangler i reservekilden. Tjek vinden, før I går op i højden.");
   if(vig>=4)add(2,"Rød varsling i Var. Bliv ved huset."); else if(vig===3)add(2,"Orange varsling i Var. Udsæt ture i naturen."); else if(vig===2)add(1,"Gul varsling i Var. Læs hvad den gælder.");
   if(n.storm||t.x==="Torden")add(2,"Torden i prognosen. Gå ikke på toppe eller klippestier.");
   if(g>=70)add(2,`Vindstød op til ${da(g)} km/t. Undgå skov og klipper.`); else if(g>=50)add(1,`Vindstød op til ${da(g)} km/t. Vælg by eller lav kyst frem for top.`);
@@ -518,7 +519,7 @@ function verdict(W,A,vig,S){
   if(S&&S.d.wave_height>=1.25)add(1,"Høje bølger. Hold afstand til klippekanten.");
   if(!W.fresh)add(1,"Vejrdata er gemte og kan være forældede.");
   el.className="verdict "+["ok","warn","bad"][lv];
-  box.innerHTML=`<strong>${["Vejret er fint til vandring","Tag af sted med omtanke","Udsæt vandringen"][lv]}</strong>${why.length?`<ul>${why.map(x=>`<li>${x}</li>`).join("")}</ul>`:"<p>Vind, varme, UV og luft ligger under guidens grænser.</p>"}<p style="margin-top:8px"><b>Mangler altid:</b> <a target="_blank" rel="noopener" href="https://www.risque-prevention-incendie.fr/var">tjek skovens adgangsstatus</a> selv${vig==null?", og læs den <a target='_blank' rel='noopener' href='https://vigilance.meteofrance.fr/en'>officielle vejrvarsling</a>":""}.</p>`;
+  box.innerHTML=`<strong>${["Ingen røde flag i vejrdata","Tag af sted med omtanke","Udsæt vandringen"][lv]}</strong>${why.length?`<ul>${why.map(x=>`<li>${x}</li>`).join("")}</ul>`:"<p>Vind, varme, UV og luft ligger under guidens grænser.</p>"}<p style="margin-top:8px"><b>Mangler altid:</b> <a target="_blank" rel="noopener" href="https://www.risque-prevention-incendie.fr/var">tjek skovens adgangsstatus</a> selv${vig==null?", og læs den <a target='_blank' rel='noopener' href='https://vigilance.meteofrance.fr/en'>officielle vejrvarsling</a>":""}.</p>`;
 }
 /* ERA5 via Open-Meteo, 27.-30. maj 2022, 2024, 2025, 2026: maks, min, regn, vindstød */
 const HIST=[[[30.9,21.7,21.7,30.3],[19.5,13.8,14.6,18.1],[0,0,.7,0],[39,28,41,32]],[[27.9,22.7,25.4,26.7],[17.1,12.9,14.1,18.2],[0,0,0,0],[36,32,55,54]],[[24.9,24.3,27.8,28.2],[18.6,14.7,15.5,18.3],[1.1,0,0,0],[58,38,36,41]],[[23.6,23.1,27.4,28.6],[18.4,16.2,16.7,18],[.4,0,0,0],[38,54,34,38]]];
